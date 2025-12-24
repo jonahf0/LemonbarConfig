@@ -1,0 +1,25 @@
+#!/bin/bash
+
+function launch_nmtui
+{
+	alacritty -e "nmtui"
+}
+
+function check_nm_internet
+{
+line=$(nmcli -f name,device -t -m tabular connection | rg wlp2s0)
+
+dev="$(echo -n $line | cut -d ":" -f 2)"
+ssid="$(echo -n $line | cut -d ":" -f 1)"
+
+string="$ssid ($dev)"
+
+#if test $(echo -n $string | wc -c) -gt 12 ; then
+#	echo -n "${string:0:15}..."
+#else
+#	echo -n $string
+#fi
+
+#printf "%s\n" "%{A:alacritty -e nmtui:}Net: $string%{A}"
+printf "%s\n" "%{A:alacritty -e nmtui:}Net: $string%{A}"
+}
